@@ -30,8 +30,7 @@ export function Habilidades() {
   const [editing, setEditing] = useState<Skill | null>(null);
   const [deleting, setDeleting] = useState<Skill | null>(null);
 
-  if (!user) return null;
-  const mySkills = skills.filter((s) => s.userId === user.id);
+  const mySkills = skills.filter((s) => s.userId === user?.id);
 
   const grouped = useMemo(() => {
     const groups: Record<string, Skill[]> = {};
@@ -40,6 +39,8 @@ export function Habilidades() {
     });
     return groups;
   }, [mySkills]);
+
+  if (!user) return null;
 
   return (
     <div className="space-y-6">

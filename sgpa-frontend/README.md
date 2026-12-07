@@ -1,76 +1,74 @@
-# SGPA — Sistema de Gestão de Perfis e Experiências Acadêmicas
+# SGPA — Frontend
 
-Frontend / protótipo funcional do SGPA, desenvolvido para a disciplina de Análise e Projeto de Sistemas.
+Interface web do **Sistema de Gestão de Perfis e Experiências Acadêmicas**,
+desenvolvida para a disciplina de Análise e Projeto de Sistemas.
 
-Centraliza o histórico acadêmico e profissional de estudantes: experiências, projetos, cursos,
-certificados e habilidades, com visualização para professores e administração da plataforma.
-
-> **Este é apenas o front-end.** Todos os dados são mockados e persistidos no `localStorage` do
-> navegador para simular o funcionamento do sistema. Não há backend, banco de dados real ou
-> autenticação segura — a estrutura já está organizada para futura integração com Node.js +
-> Express e PostgreSQL.
+O frontend React/TypeScript consome a API REST do projeto para autenticação,
+perfil, portfólio acadêmico, consulta de estudantes, currículo e administração.
+As telas também incluem dashboard, notificações locais e ferramentas de
+orientação com IA.
 
 ## Tecnologias
 
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- React Router v6
-- Lucide React (ícones)
+- React 18, TypeScript e Vite
+- Tailwind CSS e Lucide React
+- React Router
+- API REST Node.js/Express e PostgreSQL
 
-## Como executar
+## Executar localmente
+
+Instale as dependências e configure a URL da API em `sgpa-frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+Inicie o frontend:
 
 ```bash
 npm install
 npm run dev
 ```
 
-A aplicação abre em `http://localhost:5173`.
-
-Para gerar a build de produção:
+Para validar a distribuição e o código:
 
 ```bash
 npm run build
-npm run preview
+npm run lint
 ```
 
-## Contas de demonstração
+O backend e o banco PostgreSQL devem estar configurados separadamente. Consulte
+[`sgpa-backend/README.md`](../sgpa-backend/README.md) para criar o `.env`, aplicar
+as migrações e executar a API. A integração requer as variáveis de ambiente do
+backend; não coloque credenciais no frontend.
 
-Todas usam a senha `123456`.
+## Funcionalidades principais
 
-| Papel          | E-mail                        |
-| -------------- | ------------------------------ |
-| Aluno          | joao.silva@sgpa.edu.br         |
-| Professor      | carlos.mendes@sgpa.edu.br      |
-| Administrador  | fernanda.lima@sgpa.edu.br      |
+- Cadastro público de estudantes, login, restauração e encerramento de sessão.
+- Perfil e gerenciamento de projetos, experiências, cursos, certificados e
+  habilidades, com dados persistidos pela API.
+- Busca e visualização de perfis de estudantes para papéis autorizados.
+- Dashboard, currículo para impressão/exportação e administração de usuários.
+- Análises e sugestões de perfil com modelo local Ollama no backend.
 
-Também é possível criar uma nova conta pela tela de cadastro.
+Notificações e histórico de atividades ainda são armazenados no navegador; não
+representam um histórico compartilhado ou persistido no servidor.
 
-## Estrutura do projeto
+## Rotas de interface
 
-```
-src/
-  components/   componentes reutilizáveis (Button, Modal, Cards, formulários...)
-  data/         dados mockados (usuários, projetos, experiências, cursos...)
-  hooks/        useAuth (sessão), useAppData (CRUD mockado), useLocalStorage
-  layouts/      Sidebar, Header, navegação mobile, AppLayout, AuthLayout
-  pages/        uma página por rota
-  routes/       proteção de rotas por papel de usuário
-  types/        interfaces TypeScript compartilhadas
-  utils/        formatação, cálculo de completude do perfil, evolução acadêmica
-```
+| Tela | Rota |
+|---|---|
+| Login e cadastro | `/login`, `/cadastro` |
+| Dashboard do estudante | `/dashboard` |
+| Perfil e configurações | `/perfil`, `/configuracoes` |
+| Portfólio | `/projetos`, `/experiencias`, `/cursos`, `/certificados`, `/habilidades` |
+| Currículo | `/curriculo` |
+| Consulta de estudantes | `/alunos`, `/alunos/:id` |
+| Administração | `/admin` |
 
-## Papéis de usuário
+## Documentação do projeto
 
-- **Aluno** — mantém seu próprio perfil, projetos, experiências, cursos, certificados,
-  habilidades e visualiza/imprime seu currículo.
-- **Professor** — pesquisa e filtra alunos, e visualiza o perfil acadêmico/profissional completo
-  de cada um.
-- **Administrador** — visualiza indicadores gerais da plataforma e gerencia usuários (visualizar,
-  editar, ativar/desativar).
-
-## Persistência
-
-Os dados são salvos em `localStorage` sob chaves prefixadas com `sgpa:` (`sgpa:users`,
-`sgpa:projects`, etc). Para reiniciar a demonstração do zero, limpe o localStorage do navegador
-para este domínio.
+- [Documento de Requisitos Ágeis](../docs/requisitos-ageis.md)
+- [Apresentação dos requisitos](../docs/apresentacao-requisitos-ageis.html)
+- [Histórias de usuário e backlog](../docs/historias-de-usuario.md)
+- [Project do SGPA no GitHub](https://github.com/users/maykon117/projects/3)

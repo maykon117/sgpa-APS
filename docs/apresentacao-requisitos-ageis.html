@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SGPA — Requisitos Ágeis</title>
+    <style>
+      :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b1220; color: #eef4ff; }
+      main { min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
+      .slide { display: none; width: min(1050px, 100%); min-height: 70vh; padding: clamp(2rem, 6vw, 5rem); border: 1px solid #263752; border-radius: 24px; background: linear-gradient(145deg, #13223a, #10192a); box-shadow: 0 24px 80px #0006; }
+      .slide.active { display: block; }
+      .eyebrow { color: #78d6c6; font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 1rem 0; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; }
+      h2 { margin: 1rem 0 2rem; font-size: clamp(2rem, 4vw, 3.2rem); }
+      h3 { margin-bottom: .35rem; color: #8be0d0; }
+      p, li { color: #cad7e9; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.55; }
+      ul { padding-left: 1.3rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+      .card { padding: 1.2rem; border: 1px solid #304762; border-radius: 14px; background: #15243a; }
+      .tag { display: inline-block; margin: .25rem; padding: .4rem .7rem; border-radius: 999px; background: #203b55; color: #d7f5ef; font-size: .95rem; }
+      a { color: #8be0d0; }
+      footer { position: fixed; right: 1.5rem; bottom: 1rem; display: flex; align-items: center; gap: .75rem; color: #a9bad0; }
+      footer button { padding: .55rem .8rem; border: 1px solid #50637e; border-radius: 8px; background: #17263b; color: white; cursor: pointer; }
+      @media print {
+        body { background: white; color: #111; }
+        main { display: block; padding: 0; }
+        .slide, .slide.active { display: block; width: 100%; min-height: 95vh; margin: 0; border: 0; border-radius: 0; background: white; color: #111; box-shadow: none; page-break-after: always; }
+        p, li { color: #222; }
+        .card { background: #f3f6f9; }
+        footer { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="slide active" aria-label="Slide 1 de 7">
+        <div class="eyebrow">Análise e Projeto de Sistemas · 2026</div>
+        <h1>SGPA</h1>
+        <p>Sistema de Gestão de Perfis e Experiências Acadêmicas</p>
+        <h3>Visão do produto</h3>
+        <p>Centralizar a trajetória acadêmica e profissional de estudantes e apoiar sua consulta e orientação por docentes.</p>
+        <p><strong>Meta até 16/12/2026:</strong> demonstrar cadastro/login, CRUD relacional, currículo e orientação de perfil com IA executada localmente.</p>
+        <p><a href="https://github.com/users/maykon117/projects/3">Project público do SGPA</a> · <a href="./requisitos-ageis.md">Documento completo</a></p>
+      </section>
+
+      <section class="slide" aria-label="Slide 2 de 7">
+        <div class="eyebrow">01 · Usuários</div>
+        <h2>Personas</h2>
+        <div class="grid">
+          <article class="card"><h3>Lucas · estudante</h3><p>Quer organizar projetos, cursos e experiências e gerar um currículo atualizado. Seus dados hoje estão espalhados.</p></article>
+          <article class="card"><h3>Ana · professora</h3><p>Quer consultar perfis autorizados e preparar conversas de acompanhamento com base em informações verificáveis.</p></article>
+          <article class="card"><h3>Marina · administradora</h3><p>Quer gerenciar contas, papéis e status para evitar permissões incorretas.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 3 de 7">
+        <div class="eyebrow">02 · Estrutura e dados</div>
+        <h2>Épicos → funcionalidades → histórias</h2>
+        <div class="grid">
+          <article class="card"><h3>EP01 · Acesso</h3><p>Cadastro, login e configurações de conta.</p></article>
+          <article class="card"><h3>EP02 · Portfólio</h3><p>Perfil e CRUD de experiências, projetos, cursos, certificados e habilidades.</p></article>
+          <article class="card"><h3>EP03 · Consulta</h3><p>Busca, dashboard, currículo e compartilhamento.</p></article>
+          <article class="card"><h3>EP04 · Orientação</h3><p>Análise com modelo local e apoio docente contextual.</p></article>
+        </div>
+        <p>Modelo relacional: <strong>usuarios</strong> se relaciona com <strong>perfis</strong> (1:1) e com experiências, projetos, cursos, certificados e habilidades (1:N), por chaves estrangeiras.</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 4 de 7">
+        <div class="eyebrow">03 · User stories</div>
+        <h2>Acesso e CRUD</h2>
+        <ul>
+          <li>Como estudante sem conta, quero me cadastrar para começar meu perfil.</li>
+          <li>Como estudante cadastrado, quero entrar com e-mail e senha para acessar meus dados com segurança.</li>
+          <li>Como estudante, quero criar, consultar, editar e excluir registros do portfólio para manter minha trajetória organizada.</li>
+          <li>Como estudante, quero gerenciar projetos e experiências ligados à minha conta para apresentar o que realizei.</li>
+        </ul>
+        <p>Fluxos demonstráveis: cadastro, login, formulários, validação, persistência e autorização por titular.</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 5 de 7">
+        <div class="eyebrow">04 · Negócio e IA</div>
+        <h2>Consulta e orientação responsável</h2>
+        <ul>
+          <li>Como docente, quero pesquisar perfis autorizados para preparar um acompanhamento.</li>
+          <li>Como estudante, quero exportar meu currículo e acompanhar a evolução do meu portfólio.</li>
+          <li>Como estudante, quero uma análise de perfil baseada nos meus dados, gerada por Ollama local e sem envio a serviços online.</li>
+          <li>Como estudante, quero revisar uma sugestão de biografia que preserve os fatos fornecidos.</li>
+        </ul>
+        <p>A IA não atribui notas, rankings ou comparações. Respostas são recomendações; falhas são indicadas ou usam fallback identificado.</p>
+      </section>
+
+      <section class="slide" aria-label="Slide 6 de 7">
+        <div class="eyebrow">05 · Product Backlog</div>
+        <h2>Priorização MoSCoW</h2>
+        <div class="grid">
+          <article class="card"><h3>Must</h3><p>Cadastro/login, perfil e CRUD relacional, busca autorizada, currículo e IA local.</p></article>
+          <article class="card"><h3>Should</h3><p>Dashboard, administração, sugestões, biografia assistida, orientação docente e foto.</p></article>
+          <article class="card"><h3>Could</h3><p>E-mail condicionado a SMTP, chat temporário e histórico persistente de atividades.</p></article>
+          <article class="card"><h3>Won't</h3><p>Login social, IA em nuvem, ranking de estudantes e integração com redes sociais nesta versão.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 7 de 7">
+        <div class="eyebrow">06 · Riscos e entregas</div>
+        <h2>Mitigação desde o projeto</h2>
+        <ul>
+          <li><strong>Alucinação da IA:</strong> limitar contexto, validar estrutura e rotular recomendações.</li>
+          <li><strong>Privacidade:</strong> IA local, minimização de dados e autorização no backend.</li>
+          <li><strong>Integridade do banco:</strong> migrações versionadas, chaves estrangeiras e testes CRUD.</li>
+          <li><strong>Ollama indisponível:</strong> timeout, instruções de instalação e fallback explícito.</li>
+          <li><strong>E-mail:</strong> validar destinatário e nunca indicar envio sem confirmação SMTP.</li>
+        </ul>
+        <p><a href="https://github.com/maykon117/sgpa-frontend/milestone/1">Sprint I</a> · <a href="https://github.com/maykon117/sgpa-frontend/milestone/2">Sprint II</a> · <a href="https://github.com/maykon117/sgpa-frontend/milestone/3">Sprint III</a> · <a href="https://github.com/maykon117/sgpa-frontend/milestone/4">Sprint IV</a> · <a href="https://github.com/maykon117/sgpa-frontend/milestone/5">Sprint V</a> · <a href="https://github.com/maykon117/sgpa-frontend/milestone/6">Sprint VI</a></p>
+      </section>
+    </main>
+    <footer>
+      <button type="button" id="previous" aria-label="Slide anterior">←</button>
+      <span id="counter" aria-live="polite">1 / 7</span>
+      <button type="button" id="next" aria-label="Próximo slide">→</button>
+    </footer>
+    <script>
+      const slides = [...document.querySelectorAll('.slide')];
+      let current = 0;
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === current);
+          slide.setAttribute('aria-hidden', String(i !== current));
+        });
+        document.querySelector('#counter').textContent = `${current + 1} / ${slides.length}`;
+      }
+      document.querySelector('#previous').addEventListener('click', () => show(current - 1));
+      document.querySelector('#next').addEventListener('click', () => show(current + 1));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === ' ') show(current + 1);
+        if (event.key === 'ArrowLeft') show(current - 1);
+      });
+      show(0);
+    </script>
+  </body>
+</html>

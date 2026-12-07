@@ -4,11 +4,39 @@ Este documento organiza as funcionalidades do SGPA no formato de histórias de
 usuário e aponta para as issues que detalham os critérios de aceite e as tarefas
 de desenvolvimento.
 
-## Sprint 1
+## Planejamento do curso — Sprints I a VI
 
-- **Projeto:** [SGPA — Sprint 1](https://github.com/users/maykon117/projects/3)
-- **Período:** 08 a 21 de dezembro de 2026 (duas semanas)
-- **Quadro:** desenvolvimento iterativo do GitHub Projects
+- **Project público:** [SGPA — Projeto APS](https://github.com/users/maykon117/projects/3)
+- **Documento de requisitos:** [Requisitos Ágeis](./requisitos-ageis.md)
+- **Apresentação:** [Requisitos Ágeis — slides](./apresentacao-requisitos-ageis.html)
+
+| Sprint | Objetivo | Milestone |
+|---|---|---|
+| I — Protótipos de Tela | Fluxos das telas centrais | [Sprint I](https://github.com/maykon117/sgpa-frontend/milestone/1) |
+| II — Requisitos e Modelagem do Banco | Documento, apresentação e modelo relacional | [Sprint II](https://github.com/maykon117/sgpa-frontend/milestone/2) |
+| III — Login | Cadastro e autenticação sem GitHub | [Sprint III](https://github.com/maykon117/sgpa-frontend/milestone/3) |
+| IV — Funcionalidades CRUD | Dois CRUDs relacionados e banco relacional | [Sprint IV](https://github.com/maykon117/sgpa-frontend/milestone/4) |
+| V — Funcionalidade de Negócio | Três fluxos usando CRUDs e dados do banco | [Sprint V](https://github.com/maykon117/sgpa-frontend/milestone/5) |
+| VI — Funcionalidade de IA | IA local e funcionalidade de negócio adicional | [Sprint VI](https://github.com/maykon117/sgpa-frontend/milestone/6) |
+
+As milestones reproduzem as datas informadas na atividade; as Sprints I–IV já
+estão vencidas no calendário atual. O Project também mantém a iteração
+**Sprint 1**, de 08 a 21 de dezembro de 2026, criada no planejamento anterior.
+
+## Issues de protótipos e requisitos
+
+- Sprint I: [#31 login](https://github.com/maykon117/sgpa-frontend/issues/31),
+  [#32 cadastro](https://github.com/maykon117/sgpa-frontend/issues/32),
+  [#34 dashboard](https://github.com/maykon117/sgpa-frontend/issues/34),
+  [#35 portfólio](https://github.com/maykon117/sgpa-frontend/issues/35) e
+  [#33 perfil/configurações](https://github.com/maykon117/sgpa-frontend/issues/33).
+- Sprint II: [#36 documento, modelo relacional e apresentação](https://github.com/maykon117/sgpa-frontend/issues/36).
+- Sprint IV: [#37 projetos](https://github.com/maykon117/sgpa-frontend/issues/37),
+  [#38 task de projetos](https://github.com/maykon117/sgpa-frontend/issues/38),
+  [#39 experiências](https://github.com/maykon117/sgpa-frontend/issues/39) e
+  [#40 task de experiências](https://github.com/maykon117/sgpa-frontend/issues/40).
+
+## Backlog de funcionalidades
 
 ## Histórias e issues
 

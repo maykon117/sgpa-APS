@@ -27,17 +27,22 @@ export function Dashboard() {
   const { projects, experiences, courses, certificates, skills, activities, notifications } =
     useAppData();
 
-  if (!user) return null;
-
-  const myProjects = projects.filter((p) => p.userId === user.id);
-  const myExperiences = experiences.filter((e) => e.userId === user.id);
-  const myCourses = courses.filter((c) => c.userId === user.id);
-  const myCertificates = certificates.filter((c) => c.userId === user.id);
-  const mySkills = skills.filter((s) => s.userId === user.id);
-  const myActivities = activities.filter((a) => a.userId === user.id).slice(0, 6);
+  const myProjects = projects.filter((p) => p.userId === user?.id);
+  const myExperiences = experiences.filter((e) => e.userId === user?.id);
+  const myCourses = courses.filter((c) => c.userId === user?.id);
+  const myCertificates = certificates.filter((c) => c.userId === user?.id);
+  const mySkills = skills.filter((s) => s.userId === user?.id);
+  const myActivities = activities.filter((a) => a.userId === user?.id).slice(0, 6);
   const myNotifications = notifications
-    .filter((n) => n.userId === user.id)
+    .filter((n) => n.userId === user?.id)
     .slice(0, 4);
+
+  const evolutionData = useMemo(
+    () => buildSemesterEvolution(myProjects, myCourses, myCertificates),
+    [myProjects, myCourses, myCertificates]
+  );
+
+  if (!user) return null;
 
   const completion = calculateProfileCompletion({
     user,
@@ -47,11 +52,6 @@ export function Dashboard() {
     hasCertificates: myCertificates.length > 0,
     hasSkills: mySkills.length > 0,
   });
-
-  const evolutionData = useMemo(
-    () => buildSemesterEvolution(myProjects, myCourses, myCertificates),
-    [myProjects, myCourses, myCertificates]
-  );
 
   return (
     <div className="space-y-6">

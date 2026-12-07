@@ -25,8 +25,7 @@ export function Projetos() {
   const [viewing, setViewing] = useState<Project | null>(null);
   const [deleting, setDeleting] = useState<Project | null>(null);
 
-  if (!user) return null;
-  const myProjects = projects.filter((p) => p.userId === user.id);
+  const myProjects = projects.filter((p) => p.userId === user?.id);
 
   const allTechs = useMemo(() => {
     const set = new Set<string>();
@@ -42,6 +41,8 @@ export function Projetos() {
     const matchesTech = techFilter === 'todas' || p.technologies.includes(techFilter);
     return matchesQuery && matchesTech;
   });
+
+  if (!user) return null;
 
   const handleSubmit = (data: Omit<Project, 'id' | 'userId'>) => {
     if (editing) {
