@@ -3,7 +3,7 @@ const { gerarJSON, IAIndisponivelError, texto, listaDeTextos } = require('../ser
 const { erroValidacao } = require('../utils/validate');
 
 /**
- * Analise de perfil e respostas contextualizadas com IA generativa local.
+ * Analise de perfil e respostas contextualizadas com o servidor Ollama configurado.
  *
  * Diretrizes:
  *  - a IA nao ranqueia, nao atribui nota, nao avalia desempenho e nao compara
@@ -100,7 +100,7 @@ function resumoSimples(dados) {
 }
 
 const AVISO_FALLBACK =
-  'O modelo de IA local esta indisponivel no momento. Exibindo um resumo simples baseado em regras.';
+  'O servidor Ollama configurado esta indisponivel no momento. Exibindo um resumo simples baseado em regras.';
 
 // Limite simples de uso por usuario/hora (controle de custo e abuso).
 const LIMITE_POR_HORA = Number(process.env.IA_LIMITE_POR_HORA) || 30;
@@ -229,7 +229,7 @@ FORMATO: {"resposta": string, "encontradoNoPerfil": boolean}`;
 const AVISO_CHAT_DEMONSTRACAO =
   'Modo de demonstração: resposta simples baseada nas informações cadastradas no perfil.';
 const AVISO_CHAT_FALLBACK =
-  'O modelo local está indisponível. Esta resposta simples foi baseada nas informações cadastradas no perfil.';
+  'O servidor Ollama configurado está indisponível. Esta resposta simples foi baseada nas informações cadastradas no perfil.';
 const AVISO_CHAT_ORIENTACAO =
   'Sugestão baseada em regras locais e nas informações cadastradas no perfil.';
 

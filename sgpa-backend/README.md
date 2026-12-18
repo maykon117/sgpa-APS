@@ -88,7 +88,7 @@ são criados pelo administrador. Ao subir pela primeira vez, rode
 `npm run db:migrate` (aplica `schema.sql` + `migrations/`) e crie o primeiro
 administrador direto no banco.
 
-## IA generativa local (Ollama)
+## IA generativa hospedada pelo projeto (Ollama)
 
 | Endpoint | Quem usa | Função |
 |---|---|---|
@@ -98,21 +98,40 @@ administrador direto no banco.
 | `POST /api/ia/alunos/:id/chat` | professor/admin/coordenação | Chat temporário baseado no perfil de um aluno |
 | `POST /api/ia/alunos/:id/perguntar` | professor/admin/coordenação | Compatibilidade com clientes antigos de pergunta única |
 
-Instale o Ollama na mesma máquina do backend e baixe o modelo uma vez:
+O backend usa o Ollama, que pode rodar na mesma máquina do backend durante o
+desenvolvimento ou em uma VPS/servidor dedicado na implantação. Instale o
+Ollama nesse servidor e baixe o modelo uma vez:
 
 ```bash
 ollama pull qwen2.5:0.5b
 ```
 
-O Ollama deve estar em execução no endereço local `http://127.0.0.1:11434`.
-Depois de baixar o modelo, a inferência funciona sem internet; o backend não
-envia prompts ou dados do perfil para serviços externos. Para a apresentação,
-teste com a internet desligada antes do dia.
+Por padrão, o backend chama `http://127.0.0.1:11434`. No Render, configure
+`OLLAMA_BASE_URL` para o endereço HTTPS da sua VPS, por exemplo
+`https://ollama.seudominio.com`, e mantenha o processo Ollama ativo nela.
+Ollama não deve ficar exposto diretamente à internet: use um proxy HTTPS que
+exija autenticação Bearer e encaminhe as requisições para
+`127.0.0.1:11434`. Configure o mesmo segredo em `OLLAMA_BEARER_TOKEN` no
+Render e no proxy.
+
+Esse caminho evita cotas por chamada de um provedor de IA, mas não é
+gratuito nem ilimitado: o custo é da VPS e a capacidade/ disponibilidade
+dependem dos recursos e da operação dela. Quando o Ollama ficar indisponível,
+análise e chat usam o fallback por regras; a melhoria da biografia retorna
+erro para tentar novamente depois.
+
+O backend também limita cada usuário a 30 chamadas por hora por padrão
+(`IA_LIMITE_POR_HORA`), independentemente do provedor. Esse limite pode ser
+ajustado no Render conforme a capacidade da VPS. A geração continua limitada
+a 768 tokens por resposta para controlar o tempo e o consumo de recursos da
+máquina.
 
 Configuração opcional no `.env`:
 
 ```env
 OLLAMA_MODEL=qwen2.5:0.5b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_BEARER_TOKEN=
 IA_LOCAL_TIMEOUT_MS=120000
 IA_LIMITE_POR_HORA=30
 IA_CHAT_MODO_DEMONSTRACAO=false
@@ -124,7 +143,7 @@ responder mais lentamente e com menor qualidade; valide o desempenho no próprio
 equipamento. `IA_CHAT_MODO_DEMONSTRACAO=true` desativa o modelo no chat e usa
 somente respostas locais por regras.
 
-Cuidados implementados: envio somente dos dados necessários ao modelo local
+Cuidados implementados: envio somente dos dados necessários ao Ollama
 (sem nome, e-mail, telefone, foto ou links), prompts que proíbem inventar
 informação, nota, ranking e comparação entre alunos, validação do JSON
 retornado, timeout, limite de uso por usuário/hora e fallback por regras nas

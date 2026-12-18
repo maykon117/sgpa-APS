@@ -1,4 +1,4 @@
-const BASE_URL = 'http://127.0.0.1:11434';
+const BASE_URL_PADRAO = 'http://127.0.0.1:11434';
 const MODELO_PADRAO = 'qwen2.5:0.5b';
 const CONTEXTO_MAXIMO = 2048;
 const TOKENS_MAXIMOS = 768;
@@ -21,7 +21,7 @@ function extrairJSON(texto) {
 }
 
 /**
- * Chama o Ollama local pedindo JSON e valida o resultado.
+ * Chama o servidor Ollama configurado pedindo JSON e valida o resultado.
  * @param {object} opcoes
  * @param {string} opcoes.systemPrompt  instrucoes fixas (papel, regras, formato)
  * @param {string} opcoes.userPrompt    conteudo da requisicao (dados delimitados)
@@ -30,16 +30,19 @@ function extrairJSON(texto) {
  */
 async function gerarJSON({ systemPrompt, userPrompt, validar }) {
   const modelo = process.env.OLLAMA_MODEL || MODELO_PADRAO;
+  const baseUrl = (process.env.OLLAMA_BASE_URL || BASE_URL_PADRAO).replace(/\/+$/, '');
+  const token = process.env.OLLAMA_BEARER_TOKEN;
   const timeoutMs = Number(process.env.IA_LOCAL_TIMEOUT_MS) || 120000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   let resposta;
   try {
-    resposta = await fetch(`${BASE_URL}/api/chat`, {
+    resposta = await fetch(`${baseUrl}/api/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({
         model: modelo,
@@ -61,8 +64,8 @@ async function gerarJSON({ systemPrompt, userPrompt, validar }) {
   } catch (err) {
     throw new IAIndisponivelError(
       err.name === 'AbortError'
-        ? 'O modelo local demorou demais para responder.'
-        : 'Nao foi possivel conectar ao Ollama local. Verifique se ele esta em execucao.',
+        ? 'O servidor Ollama demorou demais para responder.'
+        : 'Nao foi possivel conectar ao servidor Ollama configurado.',
       err.message
     );
   } finally {
@@ -70,9 +73,9 @@ async function gerarJSON({ systemPrompt, userPrompt, validar }) {
   }
 
   if (!resposta.ok) {
-    console.error(`Ollama local respondeu HTTP ${resposta.status}.`);
+    console.error(`O servidor Ollama respondeu HTTP ${resposta.status}.`);
     throw new IAIndisponivelError(
-      'O Ollama local retornou um erro. Verifique se o modelo esta instalado.',
+      'O servidor Ollama retornou um erro. Verifique se o modelo esta instalado.',
       `HTTP ${resposta.status}`
     );
   }
@@ -81,19 +84,19 @@ async function gerarJSON({ systemPrompt, userPrompt, validar }) {
   try {
     dados = await resposta.json();
   } catch {
-    throw new IAIndisponivelError('Resposta invalida do Ollama local.');
+    throw new IAIndisponivelError('Resposta invalida do servidor Ollama.');
   }
 
   const texto = dados?.message?.content;
   if (!texto) {
-    throw new IAIndisponivelError('O Ollama local nao devolveu conteudo.');
+    throw new IAIndisponivelError('O servidor Ollama nao devolveu conteudo.');
   }
 
   try {
     return validar(extrairJSON(texto));
   } catch (err) {
-    console.error('Resposta do modelo local fora do formato esperado:', err.message);
-    throw new IAIndisponivelError('A resposta do modelo local veio em formato inesperado.', err.message);
+    console.error('Resposta do servidor Ollama fora do formato esperado:', err.message);
+    throw new IAIndisponivelError('A resposta do servidor Ollama veio em formato inesperado.', err.message);
   }
 }
 
