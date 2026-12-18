@@ -32,6 +32,7 @@ async function gerarJSON({ systemPrompt, userPrompt, validar }) {
   const modelo = process.env.OLLAMA_MODEL || MODELO_PADRAO;
   const baseUrl = (process.env.OLLAMA_BASE_URL || BASE_URL_PADRAO).replace(/\/+$/, '');
   const token = process.env.OLLAMA_BEARER_TOKEN;
+  const ollamaCloud = baseUrl === 'https://ollama.com';
   const timeoutMs = Number(process.env.IA_LOCAL_TIMEOUT_MS) || 120000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -51,7 +52,7 @@ async function gerarJSON({ systemPrompt, userPrompt, validar }) {
           { role: 'user', content: userPrompt },
         ],
         stream: false,
-        format: 'json',
+        ...(ollamaCloud ? {} : { format: 'json' }),
         keep_alive: '1m',
         options: {
           temperature: 0.2,

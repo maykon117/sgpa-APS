@@ -274,7 +274,7 @@ export function AIAnalysisPanel({ mode, studentId, studentName }: AIAnalysisPane
             <div>
               <h4 className="text-sm font-semibold text-ink">Converse sobre o perfil</h4>
               <p className="mt-1 text-xs text-ink-soft">
-                O histórico não é salvo no SGPA. No modo IA, o perfil e as mensagens são enviados ao servidor Ollama configurado pelo SGPA, que pode estar hospedado em uma VPS. No modo demonstração, as respostas usam regras locais.
+                O histórico não é salvo no SGPA. No modo IA, dados do perfil e mensagens são enviados ao serviço Ollama configurado, que pode ser Ollama Cloud ou servidor próprio. No modo demonstração, as respostas usam regras locais.
               </p>
             </div>
             {mensagensChat.length > 0 && (

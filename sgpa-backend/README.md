@@ -98,27 +98,33 @@ administrador direto no banco.
 | `POST /api/ia/alunos/:id/chat` | professor/admin/coordenação | Chat temporário baseado no perfil de um aluno |
 | `POST /api/ia/alunos/:id/perguntar` | professor/admin/coordenação | Compatibilidade com clientes antigos de pergunta única |
 
-O backend usa o Ollama, que pode rodar na mesma máquina do backend durante o
-desenvolvimento ou em uma VPS/servidor dedicado na implantação. Instale o
-Ollama nesse servidor e baixe o modelo uma vez:
+O backend pode usar o Ollama local, o Ollama Cloud ou um servidor Ollama
+próprio. Para usar a API Cloud diretamente, crie uma chave em
+`https://ollama.com/settings/keys` e configure:
+
+```env
+OLLAMA_BASE_URL=https://ollama.com
+OLLAMA_BEARER_TOKEN=<sua-chave-da-ollama>
+OLLAMA_MODEL=gemma4:31b
+```
+
+Use um nome de modelo listado pela API Cloud do Ollama. A chave deve ficar
+somente nas variáveis do Render, nunca no frontend nem no Git. A API Cloud
+tem planos/limites de uso e cobrança/créditos; acompanhe o uso e o saldo no
+painel da Ollama. Ela não oferece uso ilimitado garantido.
+
+Para evitar cobrança por chamada, rode o Ollama em uma VPS/servidor próprio.
+Nesse caso, configure `OLLAMA_BASE_URL` com o endereço HTTPS desse servidor
+e, se houver proxy autenticado, use seu segredo em `OLLAMA_BEARER_TOKEN`.
+Não exponha a porta do Ollama diretamente à internet. O custo e a
+disponibilidade passam a depender da VPS.
+
+O padrão local continua sendo `http://127.0.0.1:11434`; instale o Ollama e
+baixe o modelo nesse mesmo servidor:
 
 ```bash
 ollama pull qwen2.5:0.5b
 ```
-
-Por padrão, o backend chama `http://127.0.0.1:11434`. No Render, configure
-`OLLAMA_BASE_URL` para o endereço HTTPS da sua VPS, por exemplo
-`https://ollama.seudominio.com`, e mantenha o processo Ollama ativo nela.
-Ollama não deve ficar exposto diretamente à internet: use um proxy HTTPS que
-exija autenticação Bearer e encaminhe as requisições para
-`127.0.0.1:11434`. Configure o mesmo segredo em `OLLAMA_BEARER_TOKEN` no
-Render e no proxy.
-
-Esse caminho evita cotas por chamada de um provedor de IA, mas não é
-gratuito nem ilimitado: o custo é da VPS e a capacidade/ disponibilidade
-dependem dos recursos e da operação dela. Quando o Ollama ficar indisponível,
-análise e chat usam o fallback por regras; a melhoria da biografia retorna
-erro para tentar novamente depois.
 
 O backend também limita cada usuário a 30 chamadas por hora por padrão
 (`IA_LIMITE_POR_HORA`), independentemente do provedor. Esse limite pode ser
